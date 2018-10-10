@@ -18,11 +18,11 @@ Lets say we have few commits(A,B,C,D,E,F,G,H,I,J and K) and few branches (foo, b
 
 Apply the following commands:
 
-git checkout foo
+**git checkout foo**
 
-git checkout -b newbar
+**git checkout -b newbar**
 
-git cherry-pick C D E
+**git cherry-pick C D E**
 
 These commands make sure that we are at H (because 'foo' points to it),create and check out a temporary branch called "newbar", also pointing at H,apply the changes from C, D, and E, creating new commits C', D', and E', and update the "newbar" branch so it points at E', we write the following commands:
 
@@ -38,11 +38,11 @@ where foo is pointing to H
 
 Then I can Apply the following commands: 
 
-git checkout bar 
+**git checkout bar **
 
-git reset --hard newbar 
+**git reset --hard newbar **
 
-git branch -d newbar
+**git branch -d newbar**
 
 This would do the following : 
 Switch to the branch called "bar",
