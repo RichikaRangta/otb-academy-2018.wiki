@@ -58,7 +58,7 @@ Now the repository looks like this:
 
 As by now I have struggled a lot to make my repository to look like this , I would have achieved all this by simply applying the following command:
 
-### # ## **git rebase foo bar**
+**### git rebase foo bar**
 
 Thus,  'git rebase' is a shortcut that lets us to pick up entire sections of a repository and move them somewhere else.
 
