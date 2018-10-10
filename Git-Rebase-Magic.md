@@ -9,26 +9,39 @@ So when I read about _**USING 'GIT CHERRY-PICK' TO SIMULATE 'GIT REBASE**'_ it t
 
 Example ==> 
 Lets say we have few commits(A,B,C,D,E,F,G,H,I,J and K) and few branches (foo, bar, baz)
+
  A<-B<-F<-G<-H<--foo
+
  A<-B<-C<-D<-E<--bar
+
  A<-B<-C<-I<-J<-K<--baz
 
 Apply the following commands:
+
 git checkout foo
+
 git checkout -b newbar
+
 git cherry-pick C D E
 
 These commands make sure that we are at H (because 'foo' points to it),create and check out a temporary branch called "newbar", also pointing at H,apply the changes from C, D, and E, creating new commits C', D', and E', and update the "newbar" branch so it points at E', we write the following commands:
 
 Which would give me a repository like:
+
  A<-B<-F<-G<-H<-C<-D<-E<--new bar
+
  A<-B<-C<-D<-E<--bar
+
  A<-B<-C<-I<-J<-K<--baz
+
 where foo is pointing to H
 
 Then I can Apply the following commands: 
+
 git checkout bar 
+
 git reset --hard newbar 
+
 git branch -d newbar
 
 This would do the following : 
@@ -36,11 +49,15 @@ Switch to the branch called "bar",
 Forcibly move the "bar" branch pointer so that it pointed to the same place as the "newbar" branch, and Delete the temporary "newbar" branch.
 
 Now the repository looks like this:
+
  A<-B<-F<-G<-H<-C<-D<-E<--bar
+
  A<-B<-C
+
  A<-B<-C<-I<-J<-K<--baz
 
 As by now I have struggled a lot to make my repository to look like this , I would have achieved all this by simply applying the following command:
+
 git rebase foo bar
 
 Thus,  'git rebase' is a shortcut that lets us to pick up entire sections of a repository and move them somewhere else.
